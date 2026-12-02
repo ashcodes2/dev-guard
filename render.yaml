@@ -11,8 +11,7 @@ services:
     rootDir: backend
     plan: free
     buildCommand: npm ci
-    preDeployCommand: npm run db:init
-    startCommand: npm start
+    startCommand: npm run db:init && npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
