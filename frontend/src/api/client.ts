@@ -48,6 +48,15 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
     ...options,
   });
 
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new ApiError(
+      'Backend API returned non-JSON response. Check that VITE_API_BASE_URL points to the Render backend.',
+      response.status,
+      'InvalidApiResponse'
+    );
+  }
+
   const payload = await response.json().catch(() => ({}));
 
   if (!response.ok) {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Component, useEffect, useState, type ReactNode } from 'react';
 import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -9,6 +9,35 @@ import { RemediationPage } from './pages/RemediationPage';
 import { AgentActivityPage } from './pages/AgentActivityPage';
 import { healthApi } from './api/client';
 import { Button } from './components/ui/Button';
+
+class AppErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean; message: string }
+> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error.message || 'Unexpected application error.' };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#000000] p-6 text-center text-white space-y-4">
+          <h1 className="heading-5 text-white">Application error</h1>
+          <p className="body-6 max-w-md text-[#9B9B9B]">{this.state.message}</p>
+          <Button variant="primary" onClick={() => window.location.reload()}>
+            Reload page
+          </Button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function NotFoundPage() {
   return (
@@ -36,20 +65,22 @@ export function App() {
   }, []);
 
   return (
-    <BrowserRouter>
-      <AppShell dbConnected={dbConnected}>
-        <Routes>
-          <Route path="/" element={<Navigate to="/projects" replace />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/overview" element={<OverviewPage />} />
-          <Route path="/monitoring" element={<MonitoringPage />} />
-          <Route path="/investigations" element={<InvestigationsPage />} />
-          <Route path="/remediation" element={<RemediationPage />} />
-          <Route path="/agent-activity" element={<AgentActivityPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </AppShell>
-    </BrowserRouter>
+    <AppErrorBoundary>
+      <BrowserRouter>
+        <AppShell dbConnected={dbConnected}>
+          <Routes>
+            <Route path="/" element={<Navigate to="/projects" replace />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/overview" element={<OverviewPage />} />
+            <Route path="/monitoring" element={<MonitoringPage />} />
+            <Route path="/investigations" element={<InvestigationsPage />} />
+            <Route path="/remediation" element={<RemediationPage />} />
+            <Route path="/agent-activity" element={<AgentActivityPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </AppShell>
+      </BrowserRouter>
+    </AppErrorBoundary>
   );
 }
 
