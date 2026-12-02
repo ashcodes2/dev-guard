@@ -1,0 +1,20 @@
+{
+  "name": "devguard-backend",
+  "version": "0.1.0",
+  "description": "DevGuard AI initial Node.js + Express + PostgreSQL backend foundation",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node db/init.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.3"
+  }
+}

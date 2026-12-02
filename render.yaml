@@ -1,0 +1,49 @@
+databases:
+  - name: devguard-db
+    databaseName: devguard
+    user: devguard
+    plan: free
+
+services:
+  - type: web
+    name: devguard-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm ci
+    preDeployCommand: npm run db:init
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: devguard-db
+          property: connectionString
+      - key: PGSSL
+        value: "false"
+      - key: AUTH_REQUIRED
+        value: "true"
+      - key: DEVGUARD_API_KEY
+        generateValue: true
+      - key: AI_PROVIDER
+        value: openrouter
+      - key: AI_API_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: AI_MODEL
+        value: nvidia/nemotron-3.5-super-vl:free
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: MONITORING_ENABLED
+        value: "true"
+      - key: MONITORING_TICK_MS
+        value: "10000"
+      - key: MONITORING_TIMEOUT_MS
+        value: "5000"
+      - key: MONITORING_FAILURE_THRESHOLD
+        value: "3"
+      - key: AGENT_MAX_RETRIES
+        value: "2"

@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: devguard-postgres
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-devguard}
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-postgres}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-postgres} -d ${PGDATABASE:-devguard}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: devguard-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${PGDATABASE:-devguard}
+      PGUSER: ${PGUSER:-postgres}
+      PGPASSWORD: ${PGPASSWORD:-postgres}
+      PGSSL: "false"
+      DATABASE_URL: ""
+      DEVGUARD_API_KEY: ${DEVGUARD_API_KEY:-change-me-in-production}
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-true}
+      AI_PROVIDER: ${AI_PROVIDER:-openrouter}
+      AI_API_BASE_URL: ${AI_API_BASE_URL:-https://openrouter.ai/api/v1}
+      AI_MODEL: ${AI_MODEL:-nvidia/nemotron-3.5-super-vl:free}
+      MONITORING_ENABLED: ${MONITORING_ENABLED:-true}
+      MONITORING_TICK_MS: ${MONITORING_TICK_MS:-10000}
+      MONITORING_TIMEOUT_MS: ${MONITORING_TIMEOUT_MS:-5000}
+      MONITORING_FAILURE_THRESHOLD: ${MONITORING_FAILURE_THRESHOLD:-3}
+      AGENT_MAX_RETRIES: ${AGENT_MAX_RETRIES:-2}
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_DEVGUARD_API_KEY: ${DEVGUARD_API_KEY:-change-me-in-production}
+    container_name: devguard-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
