@@ -149,7 +149,7 @@ export function ProjectsPage() {
         <div>
           <h1 className="heading-5 text-white">Projects and services</h1>
           <p className="body-6 mt-1 text-[#9B9B9B]">
-            Manage application projects and their monitored endpoints in PostgreSQL.
+            Manage application projects and their monitored endpoints in PostgreSQL
           </p>
         </div>
 
@@ -244,11 +244,11 @@ export function ProjectsPage() {
           ) : projects.length === 0 ? (
             <div className="rounded-2xl border border-[#272727] bg-[#181818] p-6 text-center space-y-3">
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-[#313131] bg-[#1F1F1F]">
-                <FolderSimple size={20} className="text-[#9B9B9B]" />
+                <FolderSimple size={16} className="text-[#9B9B9B]" />
               </div>
               <h2 className="title-3 text-white">No projects found</h2>
               <p className="caption-2 text-[#9B9B9B]">
-                Create your first project to organize monitored services and endpoints.
+                Create your first project to organize monitored services and endpoints
               </p>
               <div className="pt-1">
                 <Button
@@ -270,7 +270,7 @@ export function ProjectsPage() {
                 <article
                   key={project.id}
                   onClick={() => setSelectedProjectId(project.id)}
-                  className={`rounded-2xl border p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
+                  className={`rounded-2xl border p-4 transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                     isSelected
                       ? 'border-[#313131] bg-[#1F1F1F]'
                       : 'border-[#272727] bg-[#181818] hover:bg-[#1F1F1F]'
@@ -301,7 +301,7 @@ export function ProjectsPage() {
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <span className="font-mono caption-4 mr-2 text-[#E5E5E5]">
+                      <span className="font-mono tabular-nums caption-4 mr-2 text-[#E5E5E5]">
                         {project.service_count} services
                       </span>
                       <button
@@ -314,7 +314,7 @@ export function ProjectsPage() {
                         }}
                         className="rounded-lg border border-[#272727] bg-[#181818] p-1.5 text-[#9B9B9B] hover:bg-[#272727] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
                       >
-                        <PencilSimple size={14} />
+                        <PencilSimple size={16} />
                       </button>
                       <button
                         type="button"
@@ -326,7 +326,7 @@ export function ProjectsPage() {
                         }}
                         className="rounded-lg border border-[#272727] bg-[#181818] p-1.5 text-[#9B9B9B] hover:border-[#5C1F24] hover:bg-[#2B1215] hover:text-[#FCA5A5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
                       >
-                        <Trash size={14} />
+                        <Trash size={16} />
                       </button>
                     </div>
                   </div>
@@ -343,10 +343,10 @@ export function ProjectsPage() {
         >
           {!selectedProject ? (
             <div className="flex h-full min-h-[260px] flex-col items-center justify-center text-center space-y-2">
-              <Globe size={24} className="text-[#9B9B9B]" />
+              <Globe size={16} className="text-[#9B9B9B]" />
               <p className="title-3 text-white">Select a project</p>
               <p className="caption-2 max-w-sm text-[#9B9B9B]">
-                Choose a project from the list to view, add, or update its monitored services.
+                Choose a project from the list to view, add, or update its monitored services
               </p>
             </div>
           ) : (
@@ -437,8 +437,8 @@ export function ProjectsPage() {
                           {service.endpoint_url}
                         </p>
                         <div className="flex items-center gap-1.5 caption-5 text-[#9B9B9B]">
-                          <Clock size={12} />
-                          <span className="font-mono">Every {service.check_interval_sec}s</span>
+                          <Clock size={16} />
+                          <span className="font-mono tabular-nums">Every {service.check_interval_sec}s</span>
                         </div>
                       </div>
 
@@ -451,7 +451,7 @@ export function ProjectsPage() {
                             setServiceModalOpen(true);
                           }}
                         >
-                          <PencilSimple size={14} />
+                          <PencilSimple size={16} />
                           <span>Edit</span>
                         </Button>
                         <Button
@@ -460,7 +460,7 @@ export function ProjectsPage() {
                           disabled={busyId === service.id}
                           onClick={() => handleDeleteService(service)}
                         >
-                          <Trash size={14} />
+                          <Trash size={16} />
                           <span>Delete</span>
                         </Button>
                       </div>

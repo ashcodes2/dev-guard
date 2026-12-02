@@ -43,9 +43,9 @@ export function AppShell({ children, dbConnected }: AppShellProps) {
         {/* Desktop Sidebar */}
         <aside className="hidden w-64 shrink-0 flex-col justify-between bg-[#181818] p-4 md:flex">
           <div className="space-y-6">
-            <div className="flex items-center gap-3 rounded-xl border border-[#272727] bg-[#1F1F1F] p-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#313131] bg-[#181818]">
-                <ShieldCheck size={18} weight="bold" className="text-white" />
+            <div className="flex items-center gap-3 px-2 py-1">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#272727] bg-[#1F1F1F]">
+                <ShieldCheck size={16} weight="bold" className="text-white" />
               </div>
               <div>
                 <p className="title-4 text-white">DevGuard AI</p>
@@ -53,7 +53,7 @@ export function AppShell({ children, dbConnected }: AppShellProps) {
               </div>
             </div>
 
-            <nav aria-label="Primary navigation" className="space-y-2">
+            <nav aria-label="Primary navigation" className="space-y-1">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -61,14 +61,14 @@ export function AppShell({ children, dbConnected }: AppShellProps) {
                     key={item.to}
                     to={item.to}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-lg border px-3 py-2 title-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+                      `flex items-center gap-3 rounded-lg border px-3 py-2 title-4 transition-[background-color,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
                         isActive
                           ? 'border-[#313131] bg-[#272727] text-white'
                           : 'border-transparent text-[#9B9B9B] hover:bg-[#1F1F1F] hover:text-white'
                       }`
                     }
                   >
-                    <Icon size={18} />
+                    <Icon size={16} />
                     <span>{item.label}</span>
                   </NavLink>
                 );
@@ -77,9 +77,21 @@ export function AppShell({ children, dbConnected }: AppShellProps) {
           </div>
 
           <div className="rounded-xl border border-[#272727] bg-[#131209] p-3">
-            <div className="flex items-center gap-2">
-              <Database size={16} className="text-[#9B9B9B]" />
-              <span className="caption-3 text-white">PostgreSQL store</span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Database size={16} className="text-[#9B9B9B]" />
+                <span className="caption-3 text-white">PostgreSQL store</span>
+              </div>
+              <span
+                aria-hidden="true"
+                className={`h-1.5 w-1.5 rounded-full ${
+                  dbConnected === null
+                    ? 'bg-[#737373]'
+                    : dbConnected
+                      ? 'bg-[#10B981]'
+                      : 'bg-[#EF4444]'
+                }`}
+              />
             </div>
             <p className="caption-5 mt-1 text-[#9B9B9B]">
               {dbConnected === null
