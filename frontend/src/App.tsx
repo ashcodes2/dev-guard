@@ -1,6 +1,8 @@
 import { Component, useEffect, useState, type ReactNode } from 'react';
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Outlet, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
+import { LandingPage } from './pages/LandingPage';
+import { LegalPage } from './pages/LegalPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { MonitoringPage } from './pages/MonitoringPage';
@@ -54,6 +56,14 @@ function NotFoundPage() {
   );
 }
 
+function ConsoleLayout({ dbConnected }: { dbConnected: boolean | null }) {
+  return (
+    <AppShell dbConnected={dbConnected}>
+      <Outlet />
+    </AppShell>
+  );
+}
+
 export function App() {
   const [dbConnected, setDbConnected] = useState<boolean | null>(null);
 
@@ -67,9 +77,11 @@ export function App() {
   return (
     <AppErrorBoundary>
       <BrowserRouter>
-        <AppShell dbConnected={dbConnected}>
-          <Routes>
-            <Route path="/" element={<Navigate to="/projects" replace />} />
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/privacy" element={<LegalPage type="privacy" />} />
+          <Route path="/terms" element={<LegalPage type="terms" />} />
+          <Route element={<ConsoleLayout dbConnected={dbConnected} />}>
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/overview" element={<OverviewPage />} />
             <Route path="/monitoring" element={<MonitoringPage />} />
@@ -77,8 +89,8 @@ export function App() {
             <Route path="/remediation" element={<RemediationPage />} />
             <Route path="/agent-activity" element={<AgentActivityPage />} />
             <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </AppShell>
+          </Route>
+        </Routes>
       </BrowserRouter>
     </AppErrorBoundary>
   );

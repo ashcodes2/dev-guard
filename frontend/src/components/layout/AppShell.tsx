@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import {
   Cpu,
   Database,
@@ -43,7 +43,10 @@ export function AppShell({ children, dbConnected }: AppShellProps) {
         {/* Desktop Sidebar */}
         <aside className="hidden w-64 shrink-0 flex-col justify-between bg-[#181818] p-4 md:flex">
           <div className="space-y-6">
-            <div className="flex items-center gap-3 px-2 py-1">
+            <Link
+              to="/"
+              className="flex items-center gap-3 px-2 py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            >
               <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#272727] bg-[#1F1F1F]">
                 <ShieldCheck size={16} weight="bold" className="text-white" />
               </div>
@@ -51,7 +54,7 @@ export function AppShell({ children, dbConnected }: AppShellProps) {
                 <p className="title-4 text-white">DevGuard AI</p>
                 <p className="caption-5 text-[#9B9B9B]">SRE platform</p>
               </div>
-            </div>
+            </Link>
 
             <nav aria-label="Primary navigation" className="space-y-1">
               {NAV_ITEMS.map((item) => {
